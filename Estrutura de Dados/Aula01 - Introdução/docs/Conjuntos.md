@@ -66,7 +66,7 @@ Pense em duas turmas. A turma A tem alunos inscritos em Python, e a turma B tem 
 
 Junta os elementos de A e de B, sem duplicatas. Pode ser escrita como `A.union(B)` ou `A | B`.
 
-<img src="imagens/uniao-a-b-2d.jpeg" alt="Diagrama de Venn 2D com os conjuntos A e B totalmente preenchidos em azul, representando a união" width="60%">
+<img src="imagens/uniao-a-b-2d.jpeg" alt="Diagrama de Venn 2D com os conjuntos A e B totalmente preenchidos em azul, representando a união" width="20%">
 
 *Diagrama 2D da união: tudo o que está em A ou em B.*
 
@@ -80,13 +80,12 @@ a | b  # {1, 2, 3, 4, 5, 6}
 
 Retorna apenas os elementos que estão em A e em B ao mesmo tempo. Pode ser escrita como `A.intersection(B)` ou `A & B`.
 
-<img src="imagens/intersecao-a-b-2d.jpeg" alt="Diagrama de Venn 2D com apenas a região comum entre A e B preenchida em azul, representando a interseção" width="60%">
-
-*Diagrama 2D da interseção: somente a parte compartilhada.*
-
-<img src="imagens/intersecao-a-b-realista.jpeg" alt="Duas bolas de pelúcia brancas com uma faixa azul no meio, representando a parte comum entre dois conjuntos" width="60%">
-
-*Versão realista da interseção: a faixa azul central é a parte compartilhada.*
+<table>
+<tr>
+<td align="center"><img src="imagens/intersecao-a-b-2d.jpeg" alt="Diagrama de Venn 2D com apenas a região comum entre A e B preenchida em azul, representando a interseção" width="20%"><br><em>Diagrama 2D: somente a parte compartilhada.</em></td>
+<td align="center"><img src="imagens/intersecao-a-b-realista.jpeg" alt="Duas bolas de pelúcia brancas com uma faixa azul no meio, representando a parte comum entre dois conjuntos" width="20%"><br><em>Versão realista: a faixa azul central é a parte compartilhada.</em></td>
+</tr>
+</table>
 
 ```python
 a & b  # {3, 4}
@@ -96,13 +95,12 @@ a & b  # {3, 4}
 
 Retorna os elementos que estão em A, mas não em B. Pode ser escrita como `A.difference(B)` ou `A - B`.
 
-<img src="imagens/diferenca-a-menos-b-2d.jpeg" alt="Diagrama de Venn 2D com apenas a parte do conjunto A que não toca B preenchida em azul" width="60%">
-
-*Diagrama 2D de A − B: a parte de A que fica fora de B.*
-
-<img src="imagens/diferenca-a-menos-b-realista.jpeg" alt="Duas bolas de pelúcia, a da esquerda com a metade azul, representando a parte de um conjunto que não é compartilhada com o outro" width="60%">
-
-*Versão realista de A − B: a parte azul é só de A.*
+<table>
+<tr>
+<td align="center"><img src="imagens/diferenca-a-menos-b-2d.jpeg" alt="Diagrama de Venn 2D com apenas a parte do conjunto A que não toca B preenchida em azul" width="20%"><br><em>Diagrama 2D de A − B: a parte de A que fica fora de B.</em></td>
+<td align="center"><img src="imagens/diferenca-a-menos-b-realista.jpeg" alt="Duas bolas de pelúcia, a da esquerda com a metade azul, representando a parte de um conjunto que não é compartilhada com o outro" width="20%"><br><em>Versão realista de A − B: a parte azul é só de A.</em></td>
+</tr>
+</table>
 
 ```python
 a - b  # {1, 2}
@@ -112,7 +110,7 @@ a - b  # {1, 2}
 
 Retorna os elementos que estão em B, mas não em A. A ordem importa: `A - B` é diferente de `B - A`.
 
-<img src="imagens/diferenca-b-menos-a-2d.jpeg" alt="Diagrama de Venn 2D com apenas a parte do conjunto B que não toca A preenchida em azul" width="60%">
+<img src="imagens/diferenca-b-menos-a-2d.jpeg" alt="Diagrama de Venn 2D com apenas a parte do conjunto B que não toca A preenchida em azul" width="20%">
 
 *Diagrama 2D de B − A: a parte de B que fica fora de A.*
 
@@ -124,13 +122,12 @@ b - a  # {5, 6}
 
 Retorna os elementos que estão em A ou em B, mas não em ambos. Equivale à união menos a interseção. Pode ser escrita como `A.symmetric_difference(B)` ou `A ^ B`.
 
-<img src="imagens/diferenca-simetrica-2d.jpeg" alt="Diagrama de Venn 2D com as partes exclusivas de A e de B em azul e a interseção em branco" width="60%">
-
-*Diagrama 2D da diferença simétrica: a interseção fica de fora.*
-
-<img src="imagens/diferenca-simetrica-realista.jpeg" alt="Duas bolas de pelúcia azuis com uma faixa branca no meio, representando os elementos que não são compartilhados" width="60%">
-
-*Versão realista da diferença simétrica: a faixa branca central é a interseção, que fica de fora.*
+<table>
+<tr>
+<td align="center"><img src="imagens/diferenca-simetrica-2d.jpeg" alt="Diagrama de Venn 2D com as partes exclusivas de A e de B em azul e a interseção em branco" width="20%"><br><em>Diagrama 2D: a interseção fica de fora.</em></td>
+<td align="center"><img src="imagens/diferenca-simetrica-realista.jpeg" alt="Duas bolas de pelúcia azuis com uma faixa branca no meio, representando os elementos que não são compartilhados" width="20%"><br><em>Versão realista: a faixa branca central é a interseção, que fica de fora.</em></td>
+</tr>
+</table>
 
 ```python
 a ^ b  # {1, 2, 5, 6}
@@ -156,7 +153,7 @@ Este tipo de relação não tem uma ilustração neste guia, porque os diagramas
 
 `A.isdisjoint(B)` verifica se A e B não têm nenhum elemento em comum. Retorna `True` quando a interseção é vazia, e `False` quando existe pelo menos um elemento compartilhado.
 
-<img src="imagens/disjuntos-realista.jpeg" alt="Duas bolas de pelúcia azuis encostadas, sem sobreposição, representando dois conjuntos sem elementos em comum" width="60%">
+<img src="imagens/disjuntos-realista.jpeg" alt="Duas bolas de pelúcia azuis encostadas, sem sobreposição, representando dois conjuntos sem elementos em comum" width="20%">
 
 *Versão realista de conjuntos disjuntos: as duas partes se encostam, mas não se sobrepõem.*
 
