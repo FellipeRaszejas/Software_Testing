@@ -5,6 +5,16 @@ def exibir_poema(data_extenso, *args, **kwargs):
 
     # Organiza os metadados
     meta_dados = "\n".join(
+        
+            # frases = ["Olá", "Estou aprendendo Python", "Tudo bem?"]
+            # texto = "\n".join(frases)
+            # print(texto)
+            # Resultado:
+
+            # Olá
+            # Estou aprendendo Python
+            # Tudo bem?
+
         [f"{chave.title()}: {valor}" for chave, valor in kwargs.items()]
     )
 
