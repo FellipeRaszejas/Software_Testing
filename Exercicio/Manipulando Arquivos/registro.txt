@@ -1,0 +1,5 @@
+cobras: 4
+40: 4
+muitos: 1
+cenoura: 5
+bolo: 1

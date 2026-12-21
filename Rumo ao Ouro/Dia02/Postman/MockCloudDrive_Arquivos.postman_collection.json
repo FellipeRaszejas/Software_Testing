@@ -1,0 +1,448 @@
+{
+  "info": {
+    "name": "MockCloudDrive - Arquivos",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Sprint 1 - Renomear arquivo",
+      "item": [
+        {
+          "name": "01 Preparar: enviar arquivo A",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 201: arquivo criado\", function () {",
+                  "    pm.response.to.have.status(201);",
+                  "});",
+                  "",
+                  "const corpo = pm.response.json();",
+                  "pm.collectionVariables.set(\"file_id_a\", corpo.file_id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/upload/file",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "upload",
+                "file"
+              ]
+            },
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "file",
+                  "type": "file",
+                  "src": "arquivo_teste.txt"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "02 Preparar: enviar arquivo B",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 201: arquivo criado\", function () {",
+                  "    pm.response.to.have.status(201);",
+                  "});",
+                  "",
+                  "const corpo = pm.response.json();",
+                  "pm.collectionVariables.set(\"file_id_b\", corpo.file_id);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/upload/file",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "upload",
+                "file"
+              ]
+            },
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "file",
+                  "type": "file",
+                  "src": "arquivo_teste.txt"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "03 CERTO 200: renomear A",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Um nome diferente a cada execução, porque o banco guarda as anteriores",
+                  "const base = \"relatorio_\" + Date.now();",
+                  "pm.collectionVariables.set(\"nome_base\", base);",
+                  "pm.collectionVariables.set(\"nome_novo\", base + \".txt\");"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "const corpo = pm.response.json();",
+                  "",
+                  "pm.test(\"Devolve o nome novo\", function () {",
+                  "    pm.expect(corpo.new_name).to.eql(pm.collectionVariables.get(\"nome_novo\"));",
+                  "});",
+                  "",
+                  "pm.test(\"Devolve o mesmo id que foi enviado\", function () {",
+                  "    pm.expect(corpo.file_id).to.eql(Number(pm.collectionVariables.get(\"file_id_a\")));",
+                  "});",
+                  "",
+                  "pm.test(\"Mensagem confirma a troca\", function () {",
+                  "    pm.expect(corpo.message).to.include(\"renamed\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/file/rename?file_id={{file_id_a}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "file",
+                "rename"
+              ],
+              "query": [
+                {
+                  "key": "file_id",
+                  "value": "{{file_id_a}}"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"new_name\": \"{{nome_novo}}\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "04 CERTO 200: nome repetido ganha (1)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 200: nome repetido não é erro\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test(\"O (1) entra antes da extensão\", function () {",
+                  "    const corpo = pm.response.json();",
+                  "    const base = pm.collectionVariables.get(\"nome_base\");",
+                  "    pm.expect(corpo.new_name).to.eql(base + \" (1).txt\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/file/rename?file_id={{file_id_b}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "file",
+                "rename"
+              ],
+              "query": [
+                {
+                  "key": "file_id",
+                  "value": "{{file_id_b}}"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"new_name\": \"{{nome_novo}}\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "05 ERRADO 400: caractere proibido",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 400\", function () {",
+                  "    pm.response.to.have.status(400);",
+                  "});",
+                  "",
+                  "pm.test(\"Mensagem de caractere proibido\", function () {",
+                  "    pm.expect(pm.response.json().detail).to.include(\"illegal characters\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/file/rename?file_id={{file_id_a}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "file",
+                "rename"
+              ],
+              "query": [
+                {
+                  "key": "file_id",
+                  "value": "{{file_id_a}}"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"new_name\": \"a/b.txt\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "06 ERRADO 400: nome só com espaços",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 400\", function () {",
+                  "    pm.response.to.have.status(400);",
+                  "});",
+                  "",
+                  "pm.test(\"Mensagem de nome vazio\", function () {",
+                  "    pm.expect(pm.response.json().detail).to.include(\"cannot be empty\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/file/rename?file_id={{file_id_a}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "file",
+                "rename"
+              ],
+              "query": [
+                {
+                  "key": "file_id",
+                  "value": "{{file_id_a}}"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"new_name\": \"   \"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "07 ERRADO 422: nome vazio",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 422: barrado no schema\", function () {",
+                  "    pm.response.to.have.status(422);",
+                  "});",
+                  "",
+                  "pm.test(\"O erro aponta o campo new_name\", function () {",
+                  "    const erro = pm.response.json().detail[0];",
+                  "    pm.expect(erro.loc).to.include(\"new_name\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/file/rename?file_id={{file_id_a}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "file",
+                "rename"
+              ],
+              "query": [
+                {
+                  "key": "file_id",
+                  "value": "{{file_id_a}}"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"new_name\": \"\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "08 ERRADO 400: arquivo que não existe",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status 400\", function () {",
+                  "    pm.response.to.have.status(400);",
+                  "});",
+                  "",
+                  "pm.test(\"Mensagem de arquivo não encontrado\", function () {",
+                  "    pm.expect(pm.response.json().detail).to.eql(\"File not found\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/file/rename?file_id=999999",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "file",
+                "rename"
+              ],
+              "query": [
+                {
+                  "key": "file_id",
+                  "value": "999999"
+                }
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"new_name\": \"x.txt\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://127.0.0.1:18600"
+    },
+    {
+      "key": "file_id_a",
+      "value": ""
+    },
+    {
+      "key": "file_id_b",
+      "value": ""
+    },
+    {
+      "key": "nome_base",
+      "value": ""
+    },
+    {
+      "key": "nome_novo",
+      "value": ""
+    }
+  ]
+}
