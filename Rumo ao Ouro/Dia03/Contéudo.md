@@ -27,7 +27,7 @@ O módulo `csv` implementa classes para ler e gravar dados tabulares no formato 
 
 **Reader** = retorna um objeto leitor que irá iterar sobre as linhas no `csvfile` fornecido. Um `csvfile` deve ser um iterável de strings, similar a listas e arquivos.
 
-- Se o `csvfile` for um objeto **arquivo**, deverá ser aberto com `newline=''`.
+- Se o `csvfile` for um objeto **arquivo**, deverá ser aberto com `newline=''`. // Um objeto arquivo é o que o open() devolve
 - **Extra:** parâmetro adicional chamado `dialect`, usado para definir um conjunto de parâmetros específicos para um dialeto CSV específico.
 
 **Exemplo** (`scripts\02_reader_ler_csv.py`):
