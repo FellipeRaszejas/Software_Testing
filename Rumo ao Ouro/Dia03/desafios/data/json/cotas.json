@@ -1,0 +1,6 @@
+[
+    {"id": "folga", "usado": 260, "total": 300, "arquivo": 10, "esperado": true},
+    {"id": "estoura", "usado": 260, "total": 300, "arquivo": 100, "esperado": false},
+    {"id": "limite_exato", "usado": 260, "total": 300, "arquivo": 40, "esperado": true},
+    {"id": "um_acima_do_limite", "usado": 260, "total": 300, "arquivo": 41, "esperado": false}
+]

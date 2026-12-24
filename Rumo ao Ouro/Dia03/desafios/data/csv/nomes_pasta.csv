@@ -1,0 +1,7 @@
+nome,valido,palavra_chave
+Document,True,
+Relatório,True,
+minha pasta,True,
+,False,cannot be empty
+a/b,False,illegal characters
+relatorio?.txt,False,illegal characters
